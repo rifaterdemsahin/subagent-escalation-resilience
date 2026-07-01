@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" font-family="Inter, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="UML class diagram of the subagent escalation resilience architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0f1530"/>
+    </linearGradient>
+    <linearGradient id="naive" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a1620"/><stop offset="1" stop-color="#2a0f17"/>
+    </linearGradient>
+    <linearGradient id="resil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c3326"/><stop offset="1" stop-color="#082018"/>
+    </linearGradient>
+    <linearGradient id="infra" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24204a"/><stop offset="1" stop-color="#181430"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34e0a1"/></marker>
+  </defs>
+
+  <rect width="1080" height="760" fill="url(#bg)"/>
+  <text x="540" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#e5e7eb">🧩 UML Class Diagram — Subagent Escalation Resilience</text>
+  <text x="540" y="66" text-anchor="middle" font-size="13" fill="#8893a7">Unidirectional dependency chain:  domain → infrastructure → subagents → coordinator → entry point</text>
+
+  <!-- ===== DOMAIN (foundation) ===== -->
+  <g>
+    <rect x="40" y="100" width="1000" height="150" rx="14" fill="#101a33" stroke="#2b3a5e" stroke-width="1.5"/>
+    <text x="60" y="124" font-size="13" font-weight="700" fill="#a78bfa">📦 domain.js  ·  pure foundation (no deps)</text>
+
+    <!-- error taxonomy -->
+    <g font-size="12">
+      <rect x="60" y="140" width="220" height="96" rx="8" fill="#1a2342" stroke="#3b4674"/>
+      <text x="72" y="160" font-weight="700" fill="#fbbf24">«error» BaseAgentError</text>
+      <text x="72" y="180" fill="#cdd6e4">+ recoverable: bool</text>
+      <text x="72" y="198" fill="#cdd6e4">+ retryable: bool</text>
+      <text x="72" y="216" fill="#cdd6e4">+ requiresInputFix: bool</text>
+      <text x="72" y="232" fill="#9aa4b2">+ toContext(): object</text>
+
+      <rect x="310" y="140" width="200" height="96" rx="8" fill="#241a33" stroke="#5b3b74"/>
+      <text x="322" y="160" font-weight="700" fill="#f59e0b">TransientError</text>
+      <text x="322" y="180" fill="#cdd6e4">recoverable ✅  retryable ✅</text>
+      <text x="322" y="200" font-size="11" fill="#8893a7">→ bounded retry</text>
+
+      <rect x="540" y="140" width="200" height="96" rx="8" fill="#1c2a42" stroke="#3b6074"/>
+      <text x="552" y="160" font-weight="700" fill="#38bdf8">ValidationError</text>
+      <text x="552" y="180" fill="#cdd6e4">recoverable ✅  retryable ❌</text>
+      <text x="552" y="200" font-size="11" fill="#8893a7">requiresInputFix → normalize</text>
+
+      <rect x="770" y="140" width="250" height="96" rx="8" fill="#2a1620" stroke="#743b3b"/>
+      <text x="782" y="160" font-weight="700" fill="#ff6b6b">FatalError</text>
+      <text x="782" y="180" fill="#cdd6e4">recoverable ❌  retryable ❌</text>
+      <text x="782" y="200" font-size="11" fill="#8893a7">→ escalate (structured)</text>
+    </g>
+  </g>
+
+  <!-- StructuredResult contract -->
+  <g>
+    <rect x="320" y="276" width="440" height="78" rx="10" fill="#0e2a22" stroke="#2f7a5c"/>
+    <text x="340" y="298" font-size="13" font-weight="700" fill="#34e0a1">«contract» StructuredResult  →  structuredResult({...})</text>
+    <text x="340" y="318" font-size="12" fill="#cdd6e4">status · ok · partialResults · attemptLog</text>
+    <text x="340" y="336" font-size="12" fill="#cdd6e4">recoveryStrategy · errorContext · contextTokens</text>
+  </g>
+
+  <!-- ===== INFRASTRUCTURE ===== -->
+  <g>
+    <rect x="370" y="378" width="340" height="78" rx="10" fill="url(#infra)" stroke="#5b4674"/>
+    <text x="390" y="400" font-size="13" font-weight="700" fill="#c4b5fd">⚙️ infrastructure.js</text>
+    <text x="390" y="420" font-size="12" fill="#cdd6e4">SimulatedToolService.execute(item,{normalized})</text>
+    <text x="390" y="438" font-size="11" fill="#8893a7">throws TransientError | ValidationError | FatalError</text>
+  </g>
+  <!-- arrow infra -> domain -->
+  <path d="M540 378 L540 358" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#arr)" fill="none"/>
+  <text x="548" y="372" font-size="10" fill="#8893a7">depends on</text>
+
+  <!-- ===== SUBAGENTS (duck-typed) ===== -->
+  <g font-size="12">
+    <rect x="70" y="490" width="430" height="150" rx="12" fill="url(#naive)" stroke="#7a2a33"/>
+    <text x="90" y="514" font-weight="700" fill="#ff8a8a">❌ NaiveSubagent   «implements process(item)»</text>
+    <text x="90" y="536" fill="#e6c7c7">+ process(item): throws raw error</text>
+    <text x="90" y="556" fill="#9aa4b2" font-size="11">· single shot, no recovery</text>
+    <text x="90" y="574" fill="#9aa4b2" font-size="11">· violates structured-result contract</text>
+    <text x="90" y="592" fill="#9aa4b2" font-size="11">· forces coordinator intervention</text>
+    <text x="90" y="616" fill="#ff8a8a" font-weight="600">➜ bubbles Transient/Validation/Fatal alike</text>
+
+    <rect x="580" y="490" width="430" height="150" rx="12" fill="url(#resil)" stroke="#2f7a5c"/>
+    <text x="600" y="514" font-weight="700" fill="#7af0bd">✅ ResilientSubagent   «implements process(item)»</text>
+    <text x="600" y="536" fill="#c7e6da">+ process(item): StructuredResult</text>
+    <text x="600" y="556" fill="#9aa4b2" font-size="11">· bounded retry (Transient)</text>
+    <text x="600" y="574" fill="#9aa4b2" font-size="11">· input-normalise (Validation)</text>
+    <text x="600" y="592" fill="#9aa4b2" font-size="11">· structured escalation (Fatal)</text>
+    <text x="600" y="616" fill="#7af0bd" font-weight="600">➜ never throws at coordinator</text>
+  </g>
+  <!-- arrows subagents -> infra -->
+  <path d="M285 490 L420 456" stroke="#ff6b6b" stroke-width="1.5" marker-end="url(#arrR)" fill="none"/>
+  <path d="M795 490 L660 456" stroke="#34e0a1" stroke-width="1.5" marker-end="url(#arrG)" fill="none"/>
+
+  <!-- ===== COORDINATOR ===== -->
+  <g>
+    <rect x="320" y="670" width="440" height="70" rx="12" fill="#1a2342" stroke="#3b6074"/>
+    <text x="340" y="694" font-size="13" font-weight="700" fill="#38bdf8">🧭 coordinator.js  ·  Coordinator.dispatch(subagent, items)</text>
+    <text x="340" y="714" font-size="11" fill="#9aa4b2">duck-typed: runs EITHER subagent · counts interventions &amp; input-tokens</text>
+    <text x="340" y="730" font-size="11" fill="#8893a7">summarize(naive, resilient) → efficiency scoreboard</text>
+  </g>
+  <path d="M285 640 L360 670" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrR)" fill="none"/>
+  <path d="M795 640 L720 670" stroke="#34e0a1" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrG)" fill="none"/>
+
+  <text x="540" y="752" text-anchor="middle" font-size="11" fill="#5b6478">demo.js (entry) → coordinator → subagents → infrastructure → domain</text>
+</svg>

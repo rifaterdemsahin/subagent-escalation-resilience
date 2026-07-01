@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" font-family="Inter, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Step 2 CLI benchmarking engine">
+  <defs>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0f1530"/></linearGradient>
+    <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/></marker>
+  </defs>
+  <rect width="1080" height="660" fill="url(#b2)"/>
+  <text x="540" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#e5e7eb">⚙️ Step 2 · HOW the CLI benchmark runs both worlds side-by-side</text>
+
+  <!-- workload -->
+  <rect x="380" y="78" width="320" height="58" rx="12" fill="#1a2342" stroke="#3b6074"/>
+  <text x="540" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#38bdf8">📋 buildWorkload()</text>
+  <text x="540" y="122" text-anchor="middle" font-size="11" fill="#9aa4b2">12 deterministic tasks · 3 ok · 4 transient · 3 validation · 2 fatal</text>
+
+  <!-- fan out to two lanes -->
+  <line x1="440" y1="136" x2="220" y2="170" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#m2)"/>
+  <line x1="640" y1="136" x2="860" y2="170" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#m2)"/>
+
+  <!-- NAIVE lane -->
+  <rect x="80" y="172" width="280" height="230" rx="12" fill="#2a1620" stroke="#7a2a33"/>
+  <text x="220" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#ff8a8a">❌ runScenario(NaiveSubagent)</text>
+  <text x="96" y="224" font-size="11.5" fill="#e6c7c7">$ node demo.js --naive</text>
+  <text x="96" y="248" font-size="11.5" fill="#cdd6e4">service.reset() → single-shot</text>
+  <text x="96" y="268" font-size="11.5" fill="#cdd6e4">coordinator.dispatch(subagent)</text>
+  <text x="96" y="292" font-size="11.5" fill="#ff6b6b">each error → raw throw ↑</text>
+  <text x="96" y="316" font-size="11.5" fill="#cdd6e4">interventions counted, tokens</text>
+  <text x="96" y="332" font-size="11.5" fill="#cdd6e4">accumulated per re-ingest</text>
+  <rect x="96" y="346" width="248" height="40" rx="8" fill="#3a1620"/>
+  <text x="220" y="371" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ff8a8a">→ 9 interventions · 28,137 tok</text>
+
+  <!-- RESILIENT lane -->
+  <rect x="720" y="172" width="280" height="230" rx="12" fill="#0c3326" stroke="#2f7a5c"/>
+  <text x="860" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#7af0bd">✅ runScenario(ResilientSubagent)</text>
+  <text x="736" y="224" font-size="11.5" fill="#c7e6da">$ node demo.js --resilient</text>
+  <text x="736" y="248" font-size="11.5" fill="#cdd6e4">service.reset() → retry-capable</text>
+  <text x="736" y="268" font-size="11.5" fill="#cdd6e4">coordinator.dispatch(subagent)</text>
+  <text x="736" y="292" font-size="11.5" fill="#7af0bd">recover locally or return result</text>
+  <text x="736" y="316" font-size="11.5" fill="#cdd6e4">compact result tokens only;</text>
+  <text x="736" y="332" font-size="11.5" fill="#cdd6e4">re-ingest never happens</text>
+  <rect x="736" y="346" width="248" height="40" rx="8" fill="#0c3a2c"/>
+  <text x="860" y="371" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7af0bd">→ 2 interventions · 2,330 tok</text>
+
+  <!-- aggregator -->
+  <line x1="220" y1="402" x2="470" y2="440" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#m2)"/>
+  <line x1="860" y1="402" x2="610" y2="440" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#m2)"/>
+  <rect x="380" y="438" width="320" height="56" rx="12" fill="#101a33" stroke="#a78bfa"/>
+  <text x="540" y="462" text-anchor="middle" font-size="14" font-weight="700" fill="#a78bfa">📊 summarize(naive, resilient)</text>
+  <text x="540" y="482" text-anchor="middle" font-size="11" fill="#9aa4b2">metrics + input-token efficiency scoreboard</text>
+
+  <!-- output tables -->
+  <rect x="80" y="516" width="920" height="120" rx="10" fill="#0c1428" stroke="#2b3a5e" font-family="ui-monospace, Menlo, Consolas, monospace"/>
+  <text x="100" y="540" font-size="12" font-weight="700" fill="#34e0a1">📊 INPUT TOKEN STATS &amp; COORDINATOR-EFFICIENCY SCOREBOARD</text>
+  <text x="100" y="562" font-size="11.5" fill="#cdd6e4">Coordinator input tokens      28,137        →      2,330</text>
+  <text x="100" y="582" font-size="11.5" fill="#cdd6e4">Coordinator interventions         9         →          2</text>
+  <text x="100" y="602" font-size="11.5" fill="#cdd6e4">Local recoveries                  0         →          7</text>
+  <text x="100" y="624" font-size="11.5" font-weight="700" fill="#7af0bd">🪙 Tokens saved by resilient: 25,807  (-91.7%)</text>
+</svg>

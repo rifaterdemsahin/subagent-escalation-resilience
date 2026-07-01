@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" font-family="Inter, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Step 3 web simulator UI architecture">
+  <defs>
+    <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0f1530"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#162038" stop-opacity="0.9"/><stop offset="1" stop-color="#0e1730" stop-opacity="0.9"/></linearGradient>
+  </defs>
+  <rect width="1080" height="660" fill="url(#b3)"/>
+  <text x="540" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#e5e7eb">🖥️ Step 3 · HOW the browser simulator visualizes metrics in real time</text>
+
+  <!-- browser chrome -->
+  <rect x="60" y="74" width="960" height="540" rx="14" fill="#0c1428" stroke="#2b3a5e" stroke-width="2"/>
+  <rect x="60" y="74" width="960" height="34" rx="14" fill="#161f38"/>
+  <circle cx="84" cy="91" r="6" fill="#ff6b6b"/><circle cx="104" cy="91" r="6" fill="#fbbf24"/><circle cx="124" cy="91" r="6" fill="#34e0a1"/>
+  <rect x="180" y="82" width="760" height="18" rx="9" fill="#0b1226"/>
+  <text x="200" y="95" font-size="11" fill="#8893a7">🌐 rifaterdemsahin.github.io/subagent-escalation-resilience/</text>
+
+  <!-- controls -->
+  <rect x="80" y="124" width="920" height="44" rx="10" fill="url(#glass)" stroke="#2b3a5e"/>
+  <g font-size="12">
+    <rect x="96" y="134" width="64" height="24" rx="6" fill="#1f3a5e"/><text x="128" y="150" text-anchor="middle" fill="#7af0bd" font-weight="700">▶ Play</text>
+    <rect x="168" y="134" width="64" height="24" rx="6" fill="#1a2342"/><text x="200" y="150" text-anchor="middle" fill="#cdd6e4">⏸ Pause</text>
+    <rect x="240" y="134" width="64" height="24" rx="6" fill="#1a2342"/><text x="272" y="150" text-anchor="middle" fill="#cdd6e4">⏭ Step</text>
+    <rect x="312" y="134" width="72" height="24" rx="6" fill="#1a2342"/><text x="348" y="150" text-anchor="middle" fill="#cdd6e4">↺ Reset</text>
+    <text x="410" y="150" font-size="11" fill="#8893a7">Scenario:</text>
+    <rect x="470" y="134" width="96" height="24" rx="6" fill="#3a1620"/><text x="518" y="150" text-anchor="middle" fill="#ff8a8a" font-weight="700">❌ Naive</text>
+    <rect x="572" y="134" width="104" height="24" rx="6" fill="#0c3a2c"/><text x="624" y="150" text-anchor="middle" fill="#7af0bd" font-weight="700">✅ Resilient</text>
+    <rect x="682" y="134" width="128" height="24" rx="6" fill="#241a33"/><text x="746" y="150" text-anchor="middle" fill="#a78bfa" font-weight="700">⇆ Side-by-Side</text>
+  </g>
+
+  <!-- scoreboards -->
+  <g>
+    <rect x="80" y="184" width="446" height="150" rx="12" fill="url(#glass)" stroke="#7a2a33"/>
+    <text x="100" y="208" font-size="13" font-weight="700" fill="#ff8a8a">❌ Naive scoreboard</text>
+    <text x="100" y="240" font-size="11" fill="#8893a7">🛠️ Interventions</text>
+    <text x="500" y="246" text-anchor="end" font-size="26" font-weight="700" fill="#ff6b6b">9</text>
+    <text x="100" y="278" font-size="11" fill="#8893a7">🪙 Coordinator tokens</text>
+    <text x="500" y="284" text-anchor="end" font-size="20" font-weight="700" fill="#ff8a8a">28,137</text>
+    <rect x="100" y="296" width="380" height="10" rx="5" fill="#2a1620"/>
+    <rect x="100" y="296" width="380" height="10" rx="5" fill="#ff6b6b"/>
+    <text x="100" y="326" font-size="11" fill="#9aa4b2">success 25% · recoveries 0</text>
+
+    <rect x="544" y="184" width="456" height="150" rx="12" fill="url(#glass)" stroke="#2f7a5c"/>
+    <text x="564" y="208" font-size="13" font-weight="700" fill="#7af0bd">✅ Resilient scoreboard</text>
+    <text x="564" y="240" font-size="11" fill="#8893a7">🛠️ Interventions</text>
+    <text x="980" y="246" text-anchor="end" font-size="26" font-weight="700" fill="#34e0a1">2</text>
+    <text x="564" y="278" font-size="11" fill="#8893a7">🪙 Coordinator tokens</text>
+    <text x="980" y="284" text-anchor="end" font-size="20" font-weight="700" fill="#7af0bd">2,330</text>
+    <rect x="564" y="296" width="416" height="10" rx="5" fill="#0c3326"/>
+    <rect x="564" y="296" width="34" height="10" rx="5" fill="#34e0a1"/>
+    <text x="564" y="326" font-size="11" fill="#9aa4b2">success 83% · recoveries 7</text>
+  </g>
+
+  <!-- event log -->
+  <rect x="80" y="350" width="920" height="244" rx="12" fill="url(#glass)" stroke="#2b3a5e"/>
+  <text x="100" y="374" font-size="13" font-weight="700" fill="#a78bfa">📜 Real-time event log</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+    <text x="100" y="398" fill="#9aa4b2">[t+12ms] 🧭 dispatch task-01 user-profile-fetch</text>
+    <text x="100" y="418" fill="#7af0bd">[t+34ms] ✅ ok</text>
+    <text x="100" y="438" fill="#9aa4b2">[t+40ms] 🧭 dispatch task-02 invoice-pdf-render</text>
+    <text x="100" y="458" fill="#fbbf24">[t+62ms] ⚠ TransientError (1/3)</text>
+    <text x="100" y="478" fill="#7af0bd">[t+62ms] 🛡️ recover-retry → backoff 40ms</text>
+    <text x="100" y="498" fill="#7af0bd">[t+118ms] ✅ recovered-locally (attempt 3)</text>
+    <text x="100" y="518" fill="#9aa4b2">[t+124ms] 🧭 dispatch task-05 payment-authorize</text>
+    <text x="100" y="538" fill="#ff6b6b">[t+146ms] 📤 unrecoverable FATAL → structured escalation (160 tok)</text>
+    <text x="100" y="562" fill="#c4b5fd">[done]   📊 coordinator ingested 2,330 tokens (naive: 28,137)</text>
+  </g>
+  <text x="100" y="586" font-size="11" fill="#5b6478">vanilla HTML/CSS/JS · animated counters · smooth micro-animations · zero build step</text>
+</svg>

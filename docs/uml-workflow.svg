@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" font-family="Inter, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="UML sequence diagram showing naive bubbling vs resilient local recovery and escalation">
+  <defs>
+    <linearGradient id="bgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0f1530"/></linearGradient>
+    <marker id="awR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/></marker>
+    <marker id="awG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34e0a1"/></marker>
+    <marker id="awB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/></marker>
+  </defs>
+  <rect width="1120" height="820" fill="url(#bgW)"/>
+  <text x="560" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#e5e7eb">🔁 UML Sequence — Naive Bubbling vs. Resilient Local Recovery</text>
+
+  <!-- lifelines -->
+  <g font-size="12.5" font-weight="700" text-anchor="middle">
+    <g><rect x="70" y="64" width="150" height="32" rx="8" fill="#1a2342" stroke="#3b6074"/><text x="145" y="85" fill="#38bdf8">🧭 Coordinator</text><line x1="145" y1="96" x2="145" y2="760" stroke="#2b3a5e" stroke-dasharray="4 4"/></g>
+    <g><rect x="300" y="64" width="150" height="32" rx="8" fill="#2a1620" stroke="#7a2a33"/><text x="375" y="85" fill="#ff8a8a">❌ Naive</text><line x1="375" y1="96" x2="375" y2="760" stroke="#5a2030" stroke-dasharray="4 4"/></g>
+    <g><rect x="540" y="64" width="150" height="32" rx="8" fill="#0c3326" stroke="#2f7a5c"/><text x="615" y="85" fill="#7af0bd">✅ Resilient</text><line x1="615" y1="96" x2="615" y2="760" stroke="#1f5a44" stroke-dasharray="4 4"/></g>
+    <g><rect x="800" y="64" width="250" height="32" rx="8" fill="#24204a" stroke="#5b4674"/><text x="925" y="85" fill="#c4b5fd">⚙️ ToolService</text><line x1="925" y1="96" x2="925" y2="760" stroke="#3b3460" stroke-dasharray="4 4"/></g>
+  </g>
+
+  <!-- ===== NAIVE lane (left) ===== -->
+  <text x="375" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#ff8a8a">❌ NAIVE PATH — raw exception bubbling</text>
+  <line x1="145" y1="140" x2="372" y2="140" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#awB)"/>
+  <text x="180" y="134" font-size="11" fill="#cdd6e4">1. dispatch(task)</text>
+  <line x1="378" y1="170" x2="922" y2="170" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#awB)"/>
+  <text x="420" y="164" font-size="11" fill="#cdd6e4">2. execute(item) — single shot</text>
+  <line x1="922" y1="200" x2="378" y2="200" stroke="#ff6b6b" stroke-width="2" marker-end="url(#awR)"/>
+  <text x="430" y="195" font-size="11" fill="#ff8a8a">3. throws TransientError 🔴</text>
+  <line x1="372" y1="230" x2="148" y2="230" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#awR)"/>
+  <text x="158" y="225" font-size="11" fill="#ff8a8a">4. ❌ BUBBLES raw error (no recovery)</text>
+  <rect x="70" y="252" width="160" height="92" rx="8" fill="#2a1620" stroke="#7a2a33"/>
+  <text x="150" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#ffb4b4">🛠️ Coordinator intervenes</text>
+  <text x="80" y="292" font-size="10.5" fill="#e6c7c7">• re-plan + re-dispatch</text>
+  <text x="80" y="308" font-size="10.5" fill="#e6c7c7">• re-ingest FULL context 🔁</text>
+  <text x="80" y="324" font-size="10.5" fill="#e6c7c7">• diagnose raw stack trace</text>
+  <text x="80" y="338" font-size="10.5" fill="#ff8a8a" font-weight="700">≈ 2,993 tokens / intervention</text>
+
+  <!-- ===== RESILIENT lane (right) ===== -->
+  <text x="615" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#7af0bd">✅ RESILIENT PATH — recover locally, escalate compactly</text>
+  <line x1="148" y1="380" x2="612" y2="380" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#awB)"/>
+  <text x="250" y="374" font-size="11" fill="#cdd6e4">1. dispatch(task)</text>
+
+  <!-- recovery loop -->
+  <line x1="618" y1="410" x2="922" y2="410" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#awB)"/>
+  <text x="650" y="404" font-size="11" fill="#cdd6e4">2. execute() attempt 1</text>
+  <line x1="922" y1="436" x2="618" y2="436" stroke="#f59e0b" stroke-width="2" marker-end="url(#awR)"/>
+  <text x="660" y="431" font-size="11" fill="#fbbf24">throws TransientError (1/3)</text>
+
+  <rect x="540" y="452" width="160" height="56" rx="8" fill="#0c3326" stroke="#2f7a5c"/>
+  <text x="620" y="472" text-anchor="middle" font-size="11" font-weight="700" fill="#7af0bd">🛡️ catch locally</text>
+  <text x="550" y="490" font-size="10.5" fill="#c7e6da">retryable? → backoff &amp; retry</text>
+  <text x="550" y="504" font-size="10.5" fill="#7af0bd">bounded loop (≤4)</text>
+
+  <line x1="618" y1="528" x2="922" y2="528" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#awB)"/>
+  <text x="650" y="522" font-size="11" fill="#cdd6e4">3. execute() attempt 3</text>
+  <line x1="922" y1="556" x2="618" y2="556" stroke="#34e0a1" stroke-width="2" marker-end="url(#awG)"/>
+  <text x="660" y="551" font-size="11" fill="#7af0bd">returns ✅ ok</text>
+
+  <line x1="612" y1="586" x2="148" y2="586" stroke="#34e0a1" stroke-width="2" marker-end="url(#awG)"/>
+  <text x="200" y="580" font-size="11" fill="#7af0bd">4. StructuredResult{status:RECOVERED_LOCALLY}</text>
+
+  <!-- fatal escalation -->
+  <line x1="618" y1="618" x2="922" y2="618" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#awB)"/>
+  <text x="650" y="612" font-size="11" fill="#cdd6e4">execute() → FatalError</text>
+  <rect x="540" y="636" width="160" height="50" rx="8" fill="#2a1620" stroke="#7a2a33"/>
+  <text x="620" y="654" text-anchor="middle" font-size="11" font-weight="700" fill="#ffb4b4">📤 structured escalate</text>
+  <text x="550" y="672" font-size="10.5" fill="#e6c7c7">unrecoverable → never throws</text>
+  <line x1="612" y1="700" x2="148" y2="700" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#awB)"/>
+  <text x="200" y="694" font-size="11" fill="#fbbf24">5. compact payload (≈160 tokens) — no full re-ingest</text>
+
+  <!-- outcome bands -->
+  <rect x="40" y="730" width="320" height="70" rx="10" fill="#2a1620" stroke="#7a2a33"/>
+  <text x="200" y="752" text-anchor="middle" font-size="12" font-weight="700" fill="#ff8a8a">❌ Naive outcome</text>
+  <text x="56" y="772" font-size="11" fill="#e6c7c7">9 interventions · 0 local recoveries</text>
+  <text x="56" y="790" font-size="11" fill="#ff8a8a">28,137 coordinator tokens · 25% success</text>
+
+  <rect x="760" y="730" width="320" height="70" rx="10" fill="#0c3326" stroke="#2f7a5c"/>
+  <text x="920" y="752" text-anchor="middle" font-size="12" font-weight="700" fill="#7af0bd">✅ Resilient outcome</text>
+  <text x="776" y="772" font-size="11" fill="#c7e6da">2 interventions · 7 local recoveries</text>
+  <text x="776" y="790" font-size="11" fill="#7af0bd">2,330 coordinator tokens · 83% success</text>
+</svg>

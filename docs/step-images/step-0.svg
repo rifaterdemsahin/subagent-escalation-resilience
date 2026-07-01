@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" font-family="Inter, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Step 0 concept overview">
+  <defs>
+    <linearGradient id="b0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0f1530"/></linearGradient>
+    <radialGradient id="glowR" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff6b6b" stop-opacity="0.35"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#34e0a1" stop-opacity="0.35"/><stop offset="1" stop-color="#34e0a1" stop-opacity="0"/></radialGradient>
+    <marker id="m0r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/></marker>
+    <marker id="m0g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34e0a1"/></marker>
+  </defs>
+  <rect width="1080" height="700" fill="url(#b0)"/>
+
+  <text x="540" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#e5e7eb">🧭 Step 0 · WHAT is the bottleneck &amp; WHY local resilience wins</text>
+  <text x="540" y="70" text-anchor="middle" font-size="13" fill="#8893a7">A coordinator that becomes a giant try/catch re-ingests the whole context on every error</text>
+
+  <!-- Coordinator hub -->
+  <rect x="430" y="96" width="220" height="60" rx="14" fill="#1a2342" stroke="#38bdf8" stroke-width="2"/>
+  <text x="540" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#38bdf8">🧭 Coordinator (LLM orchestrator)</text>
+  <text x="540" y="142" text-anchor="middle" font-size="11" fill="#9aa4b2">dispatches tasks · thin by design</text>
+
+  <!-- NAIVE column -->
+  <circle cx="250" cy="330" r="150" fill="url(#glowR)"/>
+  <rect x="90" y="200" width="320" height="120" rx="12" fill="#2a1620" stroke="#7a2a33" stroke-width="2"/>
+  <text x="250" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#ff8a8a">❌ Naive Subagent</text>
+  <text x="250" y="248" text-anchor="middle" font-size="11" fill="#e6c7c7">execute once → on ANY error:</text>
+  <text x="250" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#ff6b6b">throw raw exception 🔴</text>
+  <text x="250" y="292" text-anchor="middle" font-size="11" fill="#e6c7c7">no retry · no fallback · no contract</text>
+  <text x="250" y="310" text-anchor="middle" font-size="11" fill="#9aa4b2">bubbles Transient/Validation/Fatal alike</text>
+
+  <line x1="250" y1="330" x2="250" y2="360" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#m0r)"/>
+  <rect x="70" y="368" width="360" height="150" rx="12" fill="#231018" stroke="#7a2a33"/>
+  <text x="250" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#ffb4b4">🛠️ Coordinator forced to intervene</text>
+  <text x="250" y="414" text-anchor="middle" font-size="11" fill="#e6c7c7">re-plan · re-dispatch · diagnose stack</text>
+  <rect x="100" y="428" width="300" height="34" rx="6" fill="#3a1620"/>
+  <text x="250" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#ff8a8a">🔁 re-ingest FULL context = ~2,993 tok</text>
+  <text x="250" y="486" text-anchor="middle" font-size="12" font-weight="700" fill="#ff6b6b">9 interventions · 28,137 tokens</text>
+  <text x="250" y="506" text-anchor="middle" font-size="11" fill="#9aa4b2">coordinator overloaded · 25% success</text>
+
+  <!-- RESILIENT column -->
+  <circle cx="830" cy="330" r="150" fill="url(#glowG)"/>
+  <rect x="670" y="200" width="320" height="120" rx="12" fill="#0c3326" stroke="#2f7a5c" stroke-width="2"/>
+  <text x="830" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#7af0bd">✅ Resilient Subagent</text>
+  <text x="830" y="248" text-anchor="middle" font-size="11" fill="#c7e6da">catch typed errors · branch on metadata:</text>
+  <text x="830" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#34e0a1">retry · normalize · degrade · escalate</text>
+  <text x="830" y="292" text-anchor="middle" font-size="11" fill="#c7e6da">bounded retry (Transient)</text>
+  <text x="830" y="310" text-anchor="middle" font-size="11" fill="#c7e6da">structured result — never throws</text>
+
+  <line x1="830" y1="330" x2="830" y2="360" stroke="#34e0a1" stroke-width="2.5" marker-end="url(#m0g)"/>
+  <rect x="650" y="368" width="360" height="150" rx="12" fill="#0a2a20" stroke="#2f7a5c"/>
+  <text x="830" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#7af0bd">🪶 Coordinator stays thin</text>
+  <text x="830" y="414" text-anchor="middle" font-size="11" fill="#c7e6da">ingests only a COMPACT result</text>
+  <rect x="680" y="428" width="300" height="34" rx="6" fill="#0c3a2c"/>
+  <text x="830" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#7af0bd">📦 structured payload = ~90–160 tok</text>
+  <text x="830" y="486" text-anchor="middle" font-size="12" font-weight="700" fill="#34e0a1">2 interventions · 2,330 tokens</text>
+  <text x="830" y="506" text-anchor="middle" font-size="11" fill="#9aa4b2">coordinator idle · 83% success</text>
+
+  <!-- connectors up to coordinator -->
+  <path d="M250 200 C 250 170, 470 150, 480 150" stroke="#ff6b6b" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+  <path d="M830 200 C 830 170, 610 150, 600 150" stroke="#34e0a1" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+
+  <!-- verdict ribbon -->
+  <rect x="120" y="560" width="840" height="110" rx="14" fill="#101a33" stroke="#2b3a5e"/>
+  <text x="540" y="588" text-anchor="middle" font-size="15" font-weight="700" fill="#a78bfa">💡 The architectural insight</text>
+  <text x="540" y="612" text-anchor="middle" font-size="12.5" fill="#cdd6e4">Each intervention re-reads the FULL task context, so over-escalation is paid for in</text>
+  <text x="540" y="632" text-anchor="middle" font-size="12.5" fill="#cdd6e4">coordinator input tokens. Recover locally → escalate only unrecoverable failures</text>
+  <text x="540" y="652" text-anchor="middle" font-size="13" font-weight="700" fill="#34e0a1">→ −78% interventions · −92% coordinator tokens · 7/7 recoverable failures saved</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" font-family="Inter, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Step 1 typed errors and structured escalation">
+  <defs>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0f1530"/></linearGradient>
+    <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/></marker>
+  </defs>
+  <rect width="1080" height="720" fill="url(#b1)"/>
+  <text x="540" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#e5e7eb">🧱 Step 1 · HOW typed errors are seams &amp; WHY structured escalation wins</text>
+
+  <!-- Error taxonomy (left) -->
+  <text x="60" y="84" font-size="14" font-weight="700" fill="#fbbf24">«error» taxonomy — machine-readable triage metadata</text>
+  <g font-size="12">
+    <rect x="60" y="100" width="440" height="70" rx="10" fill="#241a33" stroke="#5b3b74"/>
+    <text x="76" y="122" font-weight="700" fill="#f59e0b">TransientError</text>
+    <text x="76" y="142" fill="#cdd6e4">recoverable:true · retryable:true</text>
+    <text x="76" y="160" fill="#8893a7">503 / timeout / rate-limit → bounded backoff retry</text>
+
+    <rect x="60" y="180" width="440" height="70" rx="10" fill="#1c2a42" stroke="#3b6074"/>
+    <text x="76" y="202" font-weight="700" fill="#38bdf8">ValidationError</text>
+    <text x="76" y="222" fill="#cdd6e4">recoverable:true · retryable:false · requiresInputFix:true</text>
+    <text x="76" y="240" fill="#8893a7">bad encoding / missing field → normalize payload &amp; retry</text>
+
+    <rect x="60" y="260" width="440" height="70" rx="10" fill="#2a1620" stroke="#7a2a33"/>
+    <text x="76" y="282" font-weight="700" fill="#ff6b6b">FatalError</text>
+    <text x="76" y="302" fill="#cdd6e4">recoverable:false · retryable:false</text>
+    <text x="76" y="320" fill="#8893a7">EACCES / breaking-change → escalate (the only valid escalation)</text>
+  </g>
+
+  <!-- branching decision (middle) -->
+  <rect x="540" y="150" width="240" height="180" rx="12" fill="#101a33" stroke="#2b3a5e"/>
+  <text x="660" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#a78bfa">🔍 ResilientSubagent</text>
+  <text x="660" y="194" text-anchor="middle" font-size="11" fill="#9aa4b2">branches on err metadata</text>
+  <line x1="500" y1="135" x2="540" y2="180" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#m1)"/>
+  <line x1="500" y1="215" x2="540" y2="235" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#m1)"/>
+  <line x1="500" y1="295" x2="540" y2="290" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#m1)"/>
+  <text x="660" y="220" text-anchor="middle" font-size="11" fill="#7af0bd">retryable → retry ▶️</text>
+  <text x="660" y="244" text-anchor="middle" font-size="11" fill="#7af0bd">requiresInputFix</text>
+  <text x="660" y="260" text-anchor="middle" font-size="11" fill="#7af0bd">→ normalize 🔧</text>
+  <text x="660" y="290" text-anchor="middle" font-size="11" fill="#ffb4b4">!recoverable</text>
+  <text x="660" y="306" text-anchor="middle" font-size="11" fill="#ffb4b4">→ escalate 📤</text>
+
+  <!-- StructuredResult contract (right) -->
+  <rect x="820" y="120" width="220" height="240" rx="12" fill="#0e2a22" stroke="#34e0a1"/>
+  <text x="930" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#34e0a1">«contract»</text>
+  <text x="930" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#7af0bd">StructuredResult</text>
+  <line x1="660" y1="200" x2="816" y2="200" stroke="#34e0a1" stroke-width="1.5" marker-end="url(#m1)" fill="none"/>
+  <g font-size="11.5" fill="#c7e6da">
+    <text x="838" y="196">+ status</text>
+    <text x="838" y="216">+ ok: bool</text>
+    <text x="838" y="236">+ partialResults[]</text>
+    <text x="838" y="256">+ attemptLog[]</text>
+    <text x="838" y="276">+ recoveryStrategy</text>
+    <text x="838" y="296">+ errorContext</text>
+    <text x="838" y="316">+ contextTokens</text>
+  </g>
+  <text x="930" y="344" text-anchor="middle" font-size="11" fill="#9aa4b2">compact &amp; self-describing</text>
+
+  <!-- why band -->
+  <rect x="60" y="380" width="980" height="150" rx="12" fill="#101a33" stroke="#2b3a5e"/>
+  <text x="80" y="406" font-size="14" font-weight="700" fill="#a78bfa">💡 WHY this prevents coordinator overload</text>
+  <g font-size="12.5" fill="#cdd6e4">
+    <text x="80" y="432">✅ <tspan fill="#7af0bd">Typed errors = decision seams.</tspan> The subagent decides recovery from metadata — no coordinator needed.</text>
+    <text x="80" y="456">✅ <tspan fill="#7af0bd">Structured escalation.</tspan> Unrecoverable failures return a result object, never a thrown stack trace.</text>
+    <text x="80" y="480">✅ <tspan fill="#7af0bd">No context re-ingest.</tspan> Coordinator reads ~90–160 tokens instead of the full ~3,000-token context.</text>
+    <text x="80" y="504">✅ <tspan fill="#7af0bd">Programmatic branching</tspan> on category → predictable, testable, bounded retry budgets (no storms).</text>
+  </g>
+
+  <!-- code snippet contrast -->
+  <rect x="60" y="552" width="470" height="140" rx="10" fill="#1a0f14" stroke="#7a2a33" font-family="ui-monospace, Menlo, Consolas, monospace"/>
+  <text x="76" y="574" font-size="12" font-weight="700" fill="#ff8a8a">❌ Naive — bubbles everything</text>
+  <text x="76" y="598" font-size="11.5" fill="#e6c7c7">try { await svc.execute(item) }</text>
+  <text x="76" y="616" font-size="11.5" fill="#ff8a8a">catch (err) { throw err }  // raw ↑</text>
+  <text x="76" y="644" font-size="11" fill="#8893a7">// coordinator catches, re-plans,</text>
+  <text x="76" y="662" font-size="11" fill="#8893a7">// re-ingests full context each time</text>
+  <text x="76" y="682" font-size="11" fill="#ff6b6b">// → 9 interventions, 28k tokens</text>
+
+  <rect x="550" y="552" width="470" height="140" rx="10" fill="#0a2018" stroke="#2f7a5c" font-family="ui-monospace, Menlo, Consolas, monospace"/>
+  <text x="566" y="574" font-size="12" font-weight="700" fill="#7af0bd">✅ Resilient — recover or return result</text>
+  <text x="566" y="598" font-size="11.5" fill="#c7e6da">if (err.retryable) retry()      // 🛡️</text>
+  <text x="566" y="616" font-size="11.5" fill="#c7e6da">if (err.requiresInputFix) norm()</text>
+  <text x="566" y="644" font-size="11" fill="#7af0bd">return structuredResult({status:</text>
+  <text x="586" y="662" font-size="11" fill="#7af0bd">ESCALATED_FATAL, errorContext:…})</text>
+  <text x="566" y="682" font-size="11" fill="#34e0a1">// → 2 interventions, 2.3k tokens</text>
+</svg>
