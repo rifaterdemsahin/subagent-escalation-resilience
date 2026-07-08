@@ -1,3 +1,5 @@
+# q2
+
 # 🤖 Subagent Escalation vs. Local Resilience
 
 > 🌐 **Live interactive simulator → [https://rifaterdemsahin.github.io/subagent-escalation-resilience/](https://rifaterdemsahin.github.io/subagent-escalation-resilience/)**
